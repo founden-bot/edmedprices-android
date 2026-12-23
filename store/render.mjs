@@ -7,7 +7,7 @@ const [raw, out] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 const ARM = "M12 46.23L20.52 12.13L32.33 14.1L30.36 21.31L26.21 21.31L26.21 36.83L28.39 36.83C31.67 30.49 39.32 26.99 45.44 28.74C53.22 30.96 54.62 44.04 46.75 48.85C40.78 52.5 24.24 54.1 12 46.23Z";
 const img = (f) => `data:image/png;base64,${readFileSync(`${raw}/${f}.png`).toString("base64")}`;
-const base = `*{margin:0;box-sizing:border-box}body{background:#1769E8;color:#fff;font-family:-apple-system,"SF Pro Display",Roboto,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}`;
+const base = `*{margin:0;box-sizing:border-box}body{background:#1769E8;color:#fff;font-family:Roboto,-apple-system,"SF Pro Display",sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}`;
 const phone = (f, words) => `<style>${base}body{width:1080px;height:1920px;text-align:center}h1{font-size:82px;line-height:1.1;font-weight:700;letter-spacing:-.02em;padding:92px 60px 60px;white-space:pre-line}
 .s{width:832px;margin:0 auto;border-radius:52px 52px 0 0;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.28);height:1600px;background:#f5f5f5}.s img{width:100%;display:block}</style><h1>${words}</h1><div class=s><img src="${img(f)}"></div>`;
 const shots = [

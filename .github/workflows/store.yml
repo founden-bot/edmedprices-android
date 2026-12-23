@@ -1,0 +1,33 @@
+name: store pictures
+on:
+  push:
+    branches: [main]
+    paths: ["store/render.mjs", ".github/workflows/store.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: The walk's pictures of the newest build that has them all
+        run: |
+          for t in $(gh release list --limit 10 --json tagName --jq '.[].tagName' | grep '^build-'); do
+            rm -rf raw; mkdir raw
+            gh release download "$t" -p '*.png' -D raw || continue
+            if [ -f raw/compare.png ] && [ -f raw/saved.png ] && [ -f raw/filtered.png ]; then echo "pictures of $t"; break; fi
+          done
+          ls raw
+      - name: Draw them
+        run: |
+          sudo apt-get install -y -q fonts-roboto >/dev/null
+          mkdir -p ~/.founden-tools && cd ~/.founden-tools && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --silent playwright
+          cd "$GITHUB_WORKSPACE" && node store/render.mjs raw drawn
+      - name: Release
+        run: |
+          gh release delete store-pictures --yes --cleanup-tag || true
+          gh release create store-pictures drawn/*.png --title "Store pictures" --notes "The Google Play pictures, drawn from the newest walk." --prerelease
