@@ -1,5 +1,6 @@
 // AGP 9 brings its own Kotlin; this raises it to the current one, which the two compiler plugins below must match.
 buildscript {
+    repositories { google(); mavenCentral() }
     dependencies { classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0") }
 }
 plugins {

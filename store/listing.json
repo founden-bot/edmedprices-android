@@ -1,0 +1,40 @@
+{
+  "package": "com.edmedprices.app",
+  "title": "ED Med Prices: Compare ED Meds",
+  "shortDescription": "Sildenafil and tadalafil cost: compare generic Viagra and Cialis at US sellers",
+  "fullDescription": "What do ED medicines cost when you pay cash? Compare what US online clinics and pharmacies charge for the same FDA-approved medicine, by the dose or by the month.\n\nCOMPARE\n• Sildenafil (generic Viagra), tadalafil (generic Cialis), daily tadalafil, vardenafil (generic Levitra) and avanafil (generic Stendra), and the brand names\n• Every seller by the same measure: the price of one dose, or of a month for a daily plan\n• Filter by your state, and by whether the online visit and prescription are included in the price\n• FDA-approved medicines only: brand names and generics\n\nADD IT UP\n• Pick a number of doses and see what each seller comes to in a month and in a year\n• Visit fees are shown beside the price\n\nSAVE AND REMEMBER\n• Save a price and see whether it went up or down since\n• Set a refill date. The reminder names no medicine and no seller, so nobody reads it off your lock screen\n\nWHERE THE PRICES COME FROM\n• Each price is read on the seller's own page and carries the day it was read\n• Works offline and reads the current prices when you are connected\n\nPRIVATE\nNo account, no ads and no tracking. What you filter and save stays on your phone.\n\nPLEASE READ\nEvery medicine in this app needs a prescription. Nothing is sold in the app, and it does not help anyone buy a prescription medicine without one: a licensed clinician decides whether to prescribe.\n\nThis app is not a medical device and does not diagnose, treat, cure or prevent any medical condition. It compares prices and gives no medical advice. Talk to a doctor or another healthcare professional before taking any ED medicine, and never take one with nitrates.\n\nEDmedPrices.com is an independent price comparison. It is not a clinic or a pharmacy. You order from the seller you choose, outside the app. Prices can change, so check the total before you pay. For people in the United States, 18 and older.\n\nSome of the links are from our partners. We might earn a commission if you click one.",
+  "language": "en-US",
+  "category": "Shopping",
+  "type": "App, free, no in-app purchases",
+  "countries": ["United States"],
+  "website": "https://edmedprices.com",
+  "email": "hello@edmedprices.com",
+  "privacyPolicy": "https://edmedprices.com/legal/privacy",
+  "appAccess": "All functionality is available without special access. No account or sign-in.",
+  "ads": "No, the app contains no ads.",
+  "targetAudience": "18 and over only. Not appealing to children.",
+  "news": "No.",
+  "government": "No.",
+  "financialFeatures": "None.",
+  "advertisingId": "No, the app does not use an advertising ID.",
+  "dataSafety": {
+    "collectsOrShares": "No user data is collected or shared.",
+    "why": "No account, no analytics or advertising library, no identifiers sent. Filters, saved prices and refill dates stay on the phone and are excluded from backup. The only request the app makes is a read of the public price feed https://edmedprices.com/api/v1/app over HTTPS, which carries nothing about the person."
+  },
+  "healthApps": {
+    "features": "Medication and treatment management (a refill reminder the person sets, and prices of prescription medicines). Not a medical device, no health data collected, no Health Connect permissions, no human-subjects research.",
+    "why": "The app compares prices of FDA-approved prescription medicines and reminds the person of a refill date. It diagnoses nothing, suggests no medicine or dose, sells nothing and takes no order."
+  },
+  "contentRating": {
+    "category": "All other app types (reference/shopping)",
+    "answers": "No violence, no sexual content or nudity, no profanity, no gambling, no user-generated content or user interaction, no location sharing, no digital purchases. It names prescription medicines and their prices (reference to legal medicines, no encouragement of use, no illegal drugs, alcohol or tobacco)."
+  },
+  "reviewNotes": "No account or sign-in is needed.\n\nWhat it does: compares what US online clinics and licensed pharmacies charge for FDA-approved ED medicines. Compare lists sellers for one medicine, with filters for state and for whether the online visit and prescription are included. Cost adds up a number of doses in a month and a year. Saved keeps prices on the phone, shows how they changed and sets local refill reminders (notifications are asked for only when a reminder is saved).\n\nWhat it does not do: it sells no medicine, takes no order, handles no prescription and gives no diagnosis, dose or treatment advice. Every listed seller requires a prescription. Compounded or unapproved products are not listed.\n\nWhere the data comes from: each price is read on the seller's own public page and shows the day it was read. The app is a native Kotlin app with its own screens and a full copy of the prices, refreshed from our own public feed https://edmedprices.com/api/v1/app. 'See this price' opens that seller's page on our own site, edmedprices.com, in the person's browser.\n\nThe website edmedprices.com and this app belong to the same company, O-mega Enterprise, Inc.",
+  "locales": {
+    "es-419": {
+      "title": "ED Med Prices: Comparar costos",
+      "shortDescription": "Precio de sildenafil y tadalafil: compara Viagra y Cialis genérico en EE. UU.",
+      "fullDescription": "¿Cuánto cuestan los medicamentos para la disfunción eréctil si pagas en efectivo? Compara lo que cobran las clínicas en línea y las farmacias de Estados Unidos por el mismo medicamento aprobado por la FDA, por dosis o por mes. La app está en inglés.\n\nCOMPARA\n• Sildenafil (Viagra genérico), tadalafil (Cialis genérico), tadalafil diario, vardenafil y avanafil, y las marcas\n• Todos los vendedores con la misma medida: el precio de una dosis, o de un mes en los planes diarios\n• Filtra por tu estado y por si la consulta y la receta están incluidas\n• Solo medicamentos aprobados por la FDA: de marca y genéricos\n\nSUMA EL TOTAL\n• Elige un número de dosis y mira cuánto pagarías con cada vendedor al mes y al año\n\nGUARDA Y RECUERDA\n• Guarda un precio y mira si subió o bajó\n• Pon la fecha de tu próximo surtido. El aviso no nombra el medicamento ni al vendedor\n\nDE DÓNDE SALEN LOS PRECIOS\n• Cada precio se lee en la página del vendedor y lleva la fecha en que se leyó\n• Funciona sin conexión\n\nPRIVADO\nSin cuenta, sin anuncios y sin rastreo. Lo que filtras y guardas se queda en tu teléfono.\n\nPOR FAVOR LEE\nTodos los medicamentos de esta app necesitan receta. La app no vende nada y no ayuda a comprar un medicamento sin receta: un profesional con licencia decide si te lo receta.\n\nEsta app no es un dispositivo médico y no diagnostica, trata, cura ni previene ninguna enfermedad. Compara precios y no da consejos médicos. Habla con un médico u otro profesional de la salud antes de tomar un medicamento para la disfunción eréctil y nunca lo tomes con nitratos.\n\nEDmedPrices.com es un comparador de precios independiente. No es una clínica ni una farmacia. Compras al vendedor que elijas, fuera de la app. Los precios pueden cambiar, así que revisa el total antes de pagar. Para personas en Estados Unidos, mayores de 18 años.\n\nAlgunos de los enlaces son de nuestros socios. Podríamos ganar una comisión si haces clic en uno."
+    }
+  }
+}
