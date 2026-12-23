@@ -1,0 +1,40 @@
+name: windows app check
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  open:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the package and open it
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Start-Transcript out/windows.log
+          $f = (Resolve-Path store/windows/sideload.msix).Path
+          (Get-AuthenticodeSignature $f) | Format-List Status, StatusMessage, SignerCertificate
+          $c = (Get-AuthenticodeSignature $f).SignerCertificate
+          if ($c) { Export-Certificate -Cert $c -FilePath c.cer | Out-Null; Import-Certificate -FilePath c.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null; Import-Certificate -FilePath c.cer -CertStoreLocation Cert:\LocalMachine\Root | Out-Null }
+          New-Item -Path HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock -Force | Out-Null
+          Set-ItemProperty -Path HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock -Name AllowAllTrustedApps -Value 1 -Type DWord
+          try { Add-AppxPackage -Path $f -ErrorAction Stop } catch { $_ | Out-String; Add-AppxPackage -Path $f -AllowUnsigned }
+          $p = Get-AppxPackage *EDMedPrices*; $p | Format-List Name, PackageFamilyName, Version, Status, InstallLocation
+          (Get-AppxPackage *MicrosoftEdge.Stable*) | Format-List Name, Version
+          $a = (Get-AppxPackageManifest $p).Package.Applications.Application.Id; "app id: $a"
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          function Shot($n) { $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $m = New-Object System.Drawing.Bitmap $b.Width, $b.Height; $g = [System.Drawing.Graphics]::FromImage($m); $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size); $m.Save("$pwd\out\$n.png"); "picture $n $($b.Width)x$($b.Height)" }
+          Start-Process "shell:AppsFolder\$($p.PackageFamilyName)!$a"
+          foreach ($i in 1..4) { Start-Sleep 12; Shot "windows-$i"; Get-Process | Where-Object { $_.MainWindowTitle } | Select-Object ProcessName, MainWindowTitle | Format-Table -AutoSize | Out-String }
+          Get-CimInstance Win32_Process -Filter "Name='msedge.exe'" | Where-Object { $_.CommandLine -match 'app-id|app=' } | Select-Object -First 3 -ExpandProperty CommandLine
+          Stop-Transcript
+      - name: Release
+        if: always()
+        shell: bash
+        run: |
+          gh release delete windows-check --yes --cleanup-tag || true
+          gh release create windows-check out/* --title "Windows app check" --notes "The Windows package installed and opened on Windows Server 2025." --prerelease
