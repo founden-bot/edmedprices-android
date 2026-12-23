@@ -163,6 +163,7 @@ for name, size, density in (("tablet7", "1200x1920", "320"), ("tablet10", "1600x
     adb("shell", "wm", "size", size)
     adb("shell", "wm", "density", density)
     time.sleep(3)
+    adb("shell", "am", "force-stop", APP)
     start()
     tap("Compare")
     shot(name + "-compare")
