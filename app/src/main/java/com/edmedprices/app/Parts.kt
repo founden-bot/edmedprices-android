@@ -188,9 +188,9 @@ fun SellerMark(slug: String, name: String, size: Dp = 44.dp) {
 @Composable
 fun OfferRow(offer: Offer, more: Int = 0, figure: String? = null, note: String? = null) {
     val facts = listOfNotNull(
-        offer.kindWords,
+        if (offer.kind == "brand") "Brand name" else "Generic",
         if (offer.prescription) "prescription included" else "needs a prescription",
-        if (more > 0) "$more more here" else null,
+        if (more > 0) "$more more" else null,
     ).joinToString(" · ")
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         SellerMark(offer.seller, offer.sellerName)

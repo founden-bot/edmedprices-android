@@ -64,9 +64,9 @@ def back():
     time.sleep(1.2)
 
 
-def start():
+def start(first="ED med prices"):
     adb("shell", "am", "start", "-W", "-n", f"{APP}/.MainActivity")
-    find("ED med prices", 40)
+    find(first, 40)
 
 
 demo = ["shell", "am", "broadcast", "-a", "com.android.systemui.demo", "-e", "command"]
@@ -107,7 +107,8 @@ opened = re.findall(r"START u0 .*?dat=(\S+)", adb("logcat", "-d", "ActivityTaskM
 print("opened", opened)
 assert any("edmedprices.com" in o for o in opened), "the price opened nothing"
 adb("shell", "am", "force-stop", "com.android.chrome")
-start()
+# The app comes back where the reader left it.
+start("See this price")
 back()
 tap("Filter")
 tap("Your state")
