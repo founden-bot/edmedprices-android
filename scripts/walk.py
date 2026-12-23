@@ -59,6 +59,14 @@ def scroll():
     time.sleep(1.2)
 
 
+def scroll_to(words):
+    for _ in range(8):
+        if any(w == words for w, _ in nodes()):
+            return
+        scroll()
+    find(words, 1)
+
+
 def back():
     adb("shell", "input", "keyevent", "BACK")
     time.sleep(1.2)
@@ -94,7 +102,7 @@ shot("offer")
 tap("Save")
 find("Saved")
 scroll()
-find("What it is")
+scroll_to("What it adds up to")
 shot("offer-more")
 back()
 tap("Sildenafil")
@@ -138,10 +146,8 @@ assert "SystemJobService" in jobs, "no reminder was scheduled"
 tap("About")
 find("Before you order")
 shot("about")
-scroll()
-find("Who we are")
-scroll()
-find("Privacy policy")
+scroll_to("Who we are")
+scroll_to("Privacy policy")
 shot("about-end")
 
 adb("shell", "cmd", "uimode", "night", "yes")
