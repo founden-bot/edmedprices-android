@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The flexed arm of edmedprices.com's mark, on its own 64-unit grid. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="1.22" android:scaleY="1.22" android:translateX="14.96" android:translateY="14.96">
+        <path android:fillColor="#FFFFFF" android:pathData="M12,46.23L20.52,12.13L32.33,14.1L30.36,21.31L26.21,21.31L26.21,36.83L28.39,36.83C31.67,30.49 39.32,26.99 45.44,28.74C53.22,30.96 54.62,44.04 46.75,48.85C40.78,52.5 24.24,54.1 12,46.23Z" />
+    </group>
+</vector>
